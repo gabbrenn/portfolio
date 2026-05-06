@@ -163,50 +163,6 @@ const HeroSection = () => {
             View Experience
           </a>
         </div>
-
-        {/* Stats strip */}
-        {/* <div
-          style={{
-            display: "flex",
-            gap: "2rem",
-            paddingTop: "2rem",
-            borderTop: "1px solid var(--border)",
-          }}
-        >
-          {[
-            { num: "3+", label: "Years Experience" },
-            { num: "2+", label: "Companies" },
-            { num: "3+", label: "Certifications" },
-          ].map((s) => (
-            <div key={s.label}>
-              <span
-                style={{
-                  fontSize: "1.8rem",
-                  fontWeight: 800,
-                  color: "var(--accent)",
-                  display: "block",
-                  lineHeight: 1,
-                  fontFamily: "'Syne', sans-serif",
-                }}
-              >
-                {s.num}
-              </span>
-              <span
-                style={{
-                  fontFamily: "'Space Mono', monospace",
-                  fontSize: "0.62rem",
-                  color: "var(--muted)",
-                  letterSpacing: "0.12em",
-                  textTransform: "uppercase",
-                  marginTop: "0.3rem",
-                  display: "block",
-                }}
-              >
-                {s.label}
-              </span>
-            </div>
-          ))}
-        </div> */}
       </div>
 
       {/* ── Right: avatar with real photo ─────────────── */}
