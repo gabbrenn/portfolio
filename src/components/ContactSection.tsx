@@ -1,113 +1,141 @@
-import { personalInfo } from "@/config/projects";
-import { Button } from "@/components/ui/button";
-import { Mail, Github, Linkedin, MapPin, Phone, Send } from "lucide-react";
-import { motion } from "framer-motion";
-import { fadeInUp, staggerContainer, staggerItem } from "@/hooks/useScrollAnimation";
+const contactItems = [
+  {
+    label: "Email",
+    value: "gabvlagimirbrenn@gmail.com",
+    href: "mailto:gabvlagimirbrenn@gmail.com",
+  },
+  {
+    label: "Phone",
+    value: "(+250) 786 077 754",
+    href: "tel:+250786077754",
+  },
+  {
+    label: "Alternate",
+    value: "(+250) 723 594 361",
+    href: "tel:+250723594361",
+  },
+  {
+    label: "Location",
+    value: "Kigali, Rwanda",
+    href: null,
+  },
+];
 
 const ContactSection = () => {
   return (
-    <section id="contact" className="py-24">
-      <div className="container mx-auto px-6">
-        <motion.div 
-          className="max-w-2xl mx-auto text-center"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={staggerContainer}
+    <section
+      id="contact"
+      className="reveal"
+      style={{
+        padding: "6rem 4rem",
+        borderTop: "1px solid var(--border)",
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: "6rem",
+        alignItems: "center",
+        position: "relative",
+        zIndex: 1,
+      }}
+    >
+      {/* Left: heading */}
+      <div>
+        <div className="section-label">Let's Connect</div>
+        <h2
+          style={{
+            fontFamily: "'Syne', sans-serif",
+            fontSize: "3.5rem",
+            fontWeight: 800,
+            lineHeight: 1.05,
+            letterSpacing: "-0.02em",
+            marginBottom: "1.5rem",
+            color: "var(--text)",
+          }}
         >
-          <motion.h2 
-            className="section-heading"
-            variants={staggerItem}
-          >
-            <span className="text-primary font-mono mr-2">06.</span>
-            Get In Touch
-          </motion.h2>
-          
-          <motion.p 
-            className="text-muted-foreground text-lg mb-8"
-            variants={staggerItem}
-          >
-            I'm currently looking for full-stack and backend developer opportunities. Whether you 
-            have a question, want to discuss a project, or just want to say hi, 
-            my inbox is always open!
-          </motion.p>
-
-          <motion.div variants={staggerItem}>
-            <Button size="lg" className="gap-2 glow-primary mb-12" asChild>
-              <motion.a 
-                href={`mailto:${personalInfo.email}`}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Send className="w-4 h-4" />
-                Say Hello
-              </motion.a>
-            </Button>
-          </motion.div>
-
-          {/* Contact info */}
-          <motion.div 
-            className="flex flex-wrap justify-center gap-6 text-muted-foreground mb-6"
-            variants={staggerItem}
-          >
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="flex items-center gap-2 hover:text-primary transition-colors"
-            >
-              <Mail className="w-5 h-5" />
-              {personalInfo.email}
-            </a>
-            {personalInfo.phone && (
-              <a
-                href="https://wa.me/250786077754"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-primary transition-colors"
-              >
-                <Phone className="w-5 h-5" />
-                {personalInfo.phone}
-              </a>
-            )}
-          </motion.div>
-          
-          <motion.div 
-            className="flex justify-center text-muted-foreground mb-8"
-            variants={staggerItem}
-          >
-            <span className="flex items-center gap-2">
-              <MapPin className="w-5 h-5" />
-              {personalInfo.location}
-            </span>
-          </motion.div>
-
-          {/* Social links */}
-          <motion.div 
-            className="flex justify-center gap-6"
-            variants={staggerItem}
-          >
-            <motion.a
-              href={personalInfo.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 bg-card rounded-full border border-border hover:border-primary hover:text-primary transition-all"
-              whileHover={{ scale: 1.1, y: -3 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Github className="w-6 h-6" />
-            </motion.a>
-            <motion.a
-              href={personalInfo.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 bg-card rounded-full border border-border hover:border-primary hover:text-primary transition-all"
-              whileHover={{ scale: 1.1, y: -3 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Linkedin className="w-6 h-6" />
-            </motion.a>
-          </motion.div>
-        </motion.div>
+          Ready to
+          <br />
+          <span className="gradient-text">Work Together?</span>
+        </h2>
+        <p
+          style={{
+            fontFamily: "'Space Mono', monospace",
+            fontSize: "0.82rem",
+            lineHeight: 1.8,
+            color: "#9090b0",
+          }}
+        >
+          Whether you need reliable IT support, network infrastructure work, or
+          software development — I'm available and open to new opportunities.
+          Based in Kigali, Rwanda.
+        </p>
       </div>
+
+      {/* Right: contact cards */}
+      <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        {contactItems.map((item) => {
+          const Tag = item.href ? "a" : ("div" as "a" | "div");
+          return (
+            <Tag
+              key={item.label}
+              {...(item.href ? { href: item.href } : {})}
+              className="contact-item slide-hover"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "1.2rem",
+                padding: "1.2rem 1.5rem",
+                background: "var(--card)",
+                border: "1px solid var(--border)",
+                borderRadius: 4,
+                textDecoration: "none",
+                color: "var(--text)",
+                transition: "border-color 0.3s, transform 0.3s",
+                cursor: item.href ? undefined : "default",
+              }}
+              onMouseEnter={(e) =>
+                ((e.currentTarget as HTMLElement).style.borderColor = "var(--accent)")
+              }
+              onMouseLeave={(e) =>
+                ((e.currentTarget as HTMLElement).style.borderColor = "var(--border)")
+              }
+            >
+              <div>
+                <div
+                  style={{
+                    fontFamily: "'Space Mono', monospace",
+                    fontSize: "0.62rem",
+                    color: "var(--muted)",
+                    letterSpacing: "0.12em",
+                    textTransform: "uppercase",
+                    marginBottom: "0.25rem",
+                  }}
+                >
+                  {item.label}
+                </div>
+                <div
+                  style={{
+                    fontSize: "0.88rem",
+                    fontWeight: 600,
+                    color: "var(--white)",
+                    fontFamily: "'Syne', sans-serif",
+                  }}
+                >
+                  {item.value}
+                </div>
+              </div>
+            </Tag>
+          );
+        })}
+      </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          #contact {
+            grid-template-columns: 1fr !important;
+            gap: 3rem !important;
+            padding: 4rem 2rem !important;
+          }
+        }
+      `}</style>
     </section>
   );
 };

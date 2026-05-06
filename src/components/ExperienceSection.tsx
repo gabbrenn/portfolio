@@ -1,155 +1,354 @@
-import { experiences, education } from "@/config/projects";
-import { Briefcase, GraduationCap } from "lucide-react";
-import { motion } from "framer-motion";
-import { fadeInUp, staggerContainer, staggerItem } from "@/hooks/useScrollAnimation";
+const experiences = [
+  {
+    period: "2024 — 2026",
+    role: "IT Technician — System Monitoring & Maintenance",
+    company: "Afrisinc Ltd",
+    responsibilities: [
+      "Served as IT focal point; resolved hardware, software, and network issues with minimal downtime",
+      "Administered desktops, printers, and servers including patches and security updates",
+      "Monitored LAN infrastructure and managed user accounts, permissions, and access controls",
+      "Maintained IT asset inventory and document management systems for data protection and recovery",
+      "Configured wireless devices and provided remote and on-site end-user support",
+    ],
+  },
+  {
+    period: "2022 — 2023",
+    role: "IT Support Technician",
+    company: "Universal Quality Investment Ltd (UNQI)",
+    responsibilities: [
+      "Diagnosed and resolved hardware, software, and TCP/IP network issues for all staff",
+      "Performed PC repairs, upgrades, and configuration; managed licensing and software compliance",
+      "Maintained network connectivity, responded to support requests, and tracked IT assets",
+    ],
+  },
+];
+
+const education = [
+  {
+    level: "University Level",
+    degree: "Advanced Diploma in Information Technology (A1)",
+    institution: "Rwanda Polytechnic — IPRC Kigali",
+    period: "2023 — 2025",
+  },
+  {
+    level: "Advanced Level",
+    degree: "Diploma in Software Development",
+    institution: "ACODES Mushishiro TVET School",
+    period: "2019 — 2022",
+  },
+];
 
 const ExperienceSection = () => {
   return (
-    <section id="experience" className="py-24">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <motion.div 
-            className="text-center mb-16"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={staggerContainer}
-          >
-            <motion.div 
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-mono mb-4"
-              variants={staggerItem}
+    <section
+      id="experience"
+      className="reveal"
+      style={{
+        padding: "6rem 4rem",
+        borderTop: "1px solid var(--border)",
+        position: "relative",
+        zIndex: 1,
+      }}
+    >
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "5rem",
+        }}
+      >
+        {/* ── LEFT: Professional Experience ─────────────────── */}
+        <div>
+          <div style={{ marginBottom: "2.5rem" }}>
+            <div className="section-label">Work History</div>
+            <h2
+              style={{
+                fontSize: "2.2rem",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+                color: "var(--text)",
+              }}
             >
-              <Briefcase className="w-4 h-4" />
-              Career Path
-            </motion.div>
-            <motion.h2 
-              className="text-4xl md:text-5xl font-bold mb-4"
-              variants={staggerItem}
-            >
-              <span className="gradient-text">Experience & Education</span>
-            </motion.h2>
-            <motion.p 
-              className="text-muted-foreground max-w-2xl mx-auto"
-              variants={staggerItem}
-            >
-              My professional journey and academic background
-            </motion.p>
-          </motion.div>
+              Professional Experience
+            </h2>
+          </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
-            {/* Experience Column */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={staggerContainer}
-            >
-              <motion.div 
-                className="flex items-center gap-3 mb-8"
-                variants={staggerItem}
+          {/* Timeline */}
+          <div style={{ position: "relative", paddingLeft: "1.75rem" }}>
+            {/* Vertical gradient line */}
+            <div
+              style={{
+                position: "absolute",
+                left: 0, top: 0, bottom: 0,
+                width: 1,
+                background: "linear-gradient(to bottom, var(--accent), var(--accent2), transparent)",
+              }}
+            />
+
+            {experiences.map((exp, idx) => (
+              <div
+                key={idx}
+                className="exp-item"
+                style={{
+                  position: "relative",
+                  padding: "1.75rem",
+                  background: "var(--card)",
+                  border: "1px solid var(--border)",
+                  borderRadius: 6,
+                  marginBottom: "1.25rem",
+                  transition: "border-color 0.3s",
+                }}
+                onMouseEnter={(e) =>
+                  ((e.currentTarget as HTMLElement).style.borderColor = "var(--accent2)")
+                }
+                onMouseLeave={(e) =>
+                  ((e.currentTarget as HTMLElement).style.borderColor = "var(--border)")
+                }
               >
-                <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                  <Briefcase className="w-5 h-5" />
-                </div>
-                <h3 className="text-2xl font-bold">Work Experience</h3>
-              </motion.div>
-              
-              <div className="space-y-6">
-                {experiences.map((exp) => (
-                  <motion.div 
-                    key={exp.id} 
-                    className="relative pl-6 border-l-2 border-border hover:border-primary transition-colors"
-                    variants={staggerItem}
-                    whileHover={{ x: 5 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    {/* Timeline dot */}
-                    <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-background border-2 border-primary" />
-                    
-                    <div className="pb-6">
-                      <span className="text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded">
-                        {exp.period}
+                {/* Glowing timeline dot */}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: "-2.35rem",
+                    top: "1.75rem",
+                    width: 10,
+                    height: 10,
+                    borderRadius: "50%",
+                    background: "var(--accent)",
+                    border: "2px solid var(--bg)",
+                    boxShadow: "0 0 10px var(--accent)",
+                  }}
+                />
+
+                {/* Period badge */}
+                <span
+                  style={{
+                    display: "inline-block",
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.65rem",
+                    color: "var(--accent)",
+                    letterSpacing: "0.1em",
+                    background: "rgba(0,229,255,0.07)",
+                    border: "1px solid rgba(0,229,255,0.2)",
+                    borderRadius: 2,
+                    padding: "0.15rem 0.5rem",
+                    marginBottom: "0.65rem",
+                  }}
+                >
+                  {exp.period}
+                </span>
+
+                <h3
+                  style={{
+                    fontSize: "1rem",
+                    fontWeight: 700,
+                    color: "var(--white)",
+                    marginBottom: "0.2rem",
+                    lineHeight: 1.3,
+                  }}
+                >
+                  {exp.role}
+                </h3>
+                <p
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.72rem",
+                    color: "var(--muted)",
+                    marginBottom: "1rem",
+                    letterSpacing: "0.04em",
+                  }}
+                >
+                  {exp.company}
+                </p>
+
+                <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+                  {exp.responsibilities.map((item, i) => (
+                    <li
+                      key={i}
+                      style={{
+                        fontFamily: "var(--font-body)",
+                        fontSize: "0.82rem",
+                        color: "#9090b0",
+                        lineHeight: 1.65,
+                        paddingLeft: "1rem",
+                        position: "relative",
+                      }}
+                    >
+                      <span
+                        style={{
+                          position: "absolute",
+                          left: 0,
+                          color: "var(--accent)",
+                          fontWeight: 700,
+                        }}
+                      >
+                        ›
                       </span>
-                      <h4 className="text-lg font-semibold mt-2">{exp.role}</h4>
-                      <p className="text-muted-foreground font-medium mb-3">{exp.company}</p>
-                      <ul className="space-y-2">
-                        {exp.responsibilities.map((resp, i) => (
-                          <li key={i} className="text-sm text-muted-foreground flex gap-2">
-                            <span className="text-primary mt-1">▹</span>
-                            <span>{resp}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </motion.div>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ── RIGHT: Education ──────────────────────────────── */}
+        <div>
+          <div style={{ marginBottom: "2.5rem" }}>
+            <div className="section-label">Academics</div>
+            <h2
+              style={{
+                fontSize: "2.2rem",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+                color: "var(--text)",
+              }}
+            >
+              Education
+            </h2>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+            {education.map((edu, i) => (
+              <div
+                key={i}
+                className="edu-card"
+                style={{
+                  background: "var(--card)",
+                  border: "1px solid var(--border)",
+                  borderRadius: 6,
+                  padding: "1.75rem",
+                  transition: "border-color 0.3s, transform 0.3s",
+                  position: "relative",
+                  overflow: "hidden",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor = "var(--accent)";
+                  (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
+                  (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+                }}
+              >
+                {/* Top accent bar */}
+                <div
+                  style={{
+                    position: "absolute",
+                    top: 0, left: 0, right: 0,
+                    height: 2,
+                    background: "linear-gradient(90deg, var(--accent), var(--accent2))",
+                  }}
+                />
+
+                <span
+                  style={{
+                    display: "inline-block",
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.6rem",
+                    color: "var(--accent)",
+                    letterSpacing: "0.15em",
+                    textTransform: "uppercase",
+                    background: "rgba(0,229,255,0.07)",
+                    border: "1px solid rgba(0,229,255,0.2)",
+                    borderRadius: 2,
+                    padding: "0.15rem 0.5rem",
+                    marginBottom: "0.75rem",
+                  }}
+                >
+                  {edu.level}
+                </span>
+
+                <h3
+                  style={{
+                    fontSize: "1rem",
+                    fontWeight: 700,
+                    color: "var(--white)",
+                    marginBottom: "0.3rem",
+                    lineHeight: 1.35,
+                  }}
+                >
+                  {edu.degree}
+                </h3>
+                <p
+                  style={{
+                    fontFamily: "var(--font-body)",
+                    fontSize: "0.85rem",
+                    color: "var(--muted)",
+                    marginBottom: "0.5rem",
+                  }}
+                >
+                  {edu.institution}
+                </p>
+                <span
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.65rem",
+                    color: "var(--accent2)",
+                    letterSpacing: "0.08em",
+                  }}
+                >
+                  {edu.period}
+                </span>
+              </div>
+            ))}
+
+            {/* Languages card */}
+            <div
+              style={{
+                background: "var(--card)",
+                border: "1px solid var(--border)",
+                borderRadius: 6,
+                padding: "1.75rem",
+                position: "relative",
+                overflow: "hidden",
+              }}
+            >
+              <div
+                style={{
+                  position: "absolute",
+                  top: 0, left: 0, right: 0,
+                  height: 2,
+                  background: "linear-gradient(90deg, var(--accent3), var(--accent2))",
+                }}
+              />
+              <div className="section-label" style={{ marginBottom: "1rem" }}>Languages</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
+                {[
+                  { lang: "Kinyarwanda", level: "Native" },
+                  { lang: "English", level: "Fluent" },
+                  { lang: "French", level: "Basic" },
+                ].map((l) => (
+                  <div
+                    key={l.lang}
+                    style={{
+                      padding: "0.4rem 0.9rem",
+                      background: "rgba(0,229,255,0.06)",
+                      border: "1px solid rgba(0,229,255,0.15)",
+                      borderRadius: 4,
+                    }}
+                  >
+                    <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--white)" }}>
+                      {l.lang}
+                    </span>
+                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.62rem", color: "var(--muted)", marginLeft: "0.5rem" }}>
+                      {l.level}
+                    </span>
+                  </div>
                 ))}
               </div>
-            </motion.div>
-
-            {/* Education Column */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={staggerContainer}
-            >
-              <motion.div 
-                className="flex items-center gap-3 mb-8"
-                variants={staggerItem}
-              >
-                <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                  <GraduationCap className="w-5 h-5" />
-                </div>
-                <h3 className="text-2xl font-bold">Education</h3>
-              </motion.div>
-              
-              <div className="space-y-6">
-                {education.map((edu) => (
-                  <motion.div 
-                    key={edu.id} 
-                    className="relative pl-6 border-l-2 border-border hover:border-primary transition-colors"
-                    variants={staggerItem}
-                    whileHover={{ x: 5 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    {/* Timeline dot */}
-                    <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-background border-2 border-primary" />
-                    
-                    <div className="pb-6">
-                      <span className="text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded">
-                        {edu.period}
-                      </span>
-                      <h4 className="text-lg font-semibold mt-2">{edu.institution}</h4>
-                      <p className="text-muted-foreground">{edu.degree}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Languages Card */}
-              <motion.div 
-                className="mt-8 p-6 rounded-lg bg-card border border-border"
-                variants={staggerItem}
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.2 }}
-              >
-                <h4 className="text-lg font-semibold mb-4">Languages</h4>
-                <div className="flex flex-wrap gap-3">
-                  <div className="px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
-                    <span className="text-sm font-medium">Kinyarwanda</span>
-                    <span className="text-xs text-muted-foreground ml-2">Fluent</span>
-                  </div>
-                  <div className="px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
-                    <span className="text-sm font-medium">English</span>
-                    <span className="text-xs text-muted-foreground ml-2">Fluent</span>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          #experience { padding: 4rem 2rem !important; }
+          #experience > div { grid-template-columns: 1fr !important; gap: 3rem !important; }
+        }
+      `}</style>
     </section>
   );
 };

@@ -1,28 +1,49 @@
-import { personalInfo } from "@/config/projects";
-import { motion } from "framer-motion";
-
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <motion.footer 
-      className="py-8 border-t border-border"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+    <footer
+      style={{
+        padding: "2rem 4rem",
+        borderTop: "1px solid var(--border)",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        position: "relative",
+        zIndex: 1,
+      }}
     >
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p className="font-mono">
-            Built by <span className="text-primary">{personalInfo.name}</span>
-          </p>
-          <p className="font-mono">
-            © {currentYear} All rights reserved.
-          </p>
-        </div>
-      </div>
-    </motion.footer>
+      <span
+        style={{
+          fontFamily: "'Space Mono', monospace",
+          fontSize: "0.7rem",
+          color: "var(--muted)",
+          letterSpacing: "0.08em",
+        }}
+      >
+        © 2026 Vladimir Brenn Gabiro. All rights reserved.
+      </span>
+      <span
+        style={{
+          fontFamily: "'Space Mono', monospace",
+          fontSize: "0.7rem",
+          color: "var(--muted)",
+        }}
+      >
+        Built for{" "}
+        <span style={{ color: "var(--accent)" }}>VBG</span>
+        {" "}// IT Portfolio
+      </span>
+
+      <style>{`
+        @media (max-width: 900px) {
+          footer {
+            padding: 1.5rem 2rem !important;
+            flex-direction: column !important;
+            gap: 0.5rem !important;
+            text-align: center;
+          }
+        }
+      `}</style>
+    </footer>
   );
 };
 

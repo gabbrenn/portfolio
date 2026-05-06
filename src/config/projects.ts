@@ -19,7 +19,7 @@ export const projects: Project[] = [
     id: "1",
     title: "Online Bus Ticketing System and Agency management",
     description: "Spring Boot backend for the Inzira multi‑role bus ticketing platform. Provides authentication, booking, schedules, agency management, payments, analytics, file uploads (logos, tickets), and admin reporting. Supports PostgreSQL, MySQL, or local H2 (default) with zero code changes. ",
-    technologies: ["Spring Boot", "Java", "PostgreSQL","Docker", "Stripe API", "sendgrid API"],
+    technologies: ["Spring Boot", "Java", "PostgreSQL", "Docker", "Stripe API", "sendgrid API"],
     githubUrl: "https://github.com/gabbrenn/inzira_ticket_system_backend",
     featured: true,
   },
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     id: "4",
     title: "Soutien Scolaire Avec Just",
     description: "E-learning platform designed to connect students with their teachers, facilitating online learning and resource sharing. Built with PHP and MySQL, it offers features like user authentication, course management, and interactive content delivery.",
-    technologies: ["PHP","JavaScript","MySQL", "HTML", "Bootstrap"],
+    technologies: ["PHP", "JavaScript", "MySQL", "HTML", "Bootstrap"],
     liveUrl: "https://www.soutienscolaireavecjust.rw",
   },
 ];
@@ -93,7 +93,8 @@ export const skillCategories: SkillCategory[] = [
     category: "Mobile Development",
     skills: ["React Native", "Flutter"],
   },
-  {    category: "Version Control & Deployment",
+  {
+    category: "Version Control & Deployment",
     skills: ["Git", "GitHub", "Docker"],
   },
   {
@@ -189,6 +190,7 @@ export const experiences: Experience[] = [
 import javaCertificate from "@/assets/certificates/java-certificate.png";
 import alxCertificate from "@/assets/certificates/alx-software-engineering.png";
 import javaScriptCertificate from "@/assets/certificates/javascript-certificate.jpg";
+import itSupportCertificate from "@/assets/certificates/it-support-certificate.jpg";
 export interface Certificate {
   id: string;
   name: string;
@@ -217,11 +219,11 @@ export const certificates: Certificate[] = [
   },
   {
     id: "3",
-    name: "Legacy JavaScript Algorithms and Data Structures V7",
-    issuer: "freeCodeCamp",
-    imageUrl: javaScriptCertificate,
-    verifyUrl: "https://freecodecamp.org/certification/fcc6ae1471a-b0ff-457c-8607-c836769a3a17/javascript-algorithms-and-data-structures",
-    date: "October 2022",
+    name: "IT Operations & User Support Professional Certificate",
+    issuer: "unqi.ltd",
+    imageUrl: itSupportCertificate,
+    verifyUrl: "#",
+    date: "Jan 2023",
   }
 ];
 

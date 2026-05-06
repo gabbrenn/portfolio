@@ -1,16 +1,13 @@
-import { personalInfo } from "@/config/projects";
-import { Github, Linkedin, Twitter, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["about", "experience", "skills", "projects", "certificates", "contact"];
-      const scrollPosition = window.scrollY + 100;
-
+      const sections = ["about", "skills", "experience", "education", "contact"];
+      const scrollPosition = window.scrollY + 120;
       for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
@@ -22,114 +19,160 @@ const Navbar = () => {
         }
       }
     };
-
     window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Check initial position
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
     { href: "#about", label: "About" },
-    { href: "#experience", label: "Experience" },
     { href: "#skills", label: "Skills" },
-    { href: "#certificates", label: "Certificates" },
-    { href: "#projects", label: "Projects" },
+    { href: "#experience", label: "Experience" },
+    { href: "#education", label: "Certifications" },
     { href: "#contact", label: "Contact" },
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <a href="#" className="font-mono text-xl font-bold text-primary">
-            &lt;Vladimir Brenn Gabiro /&gt;
-          </a>
+    <nav
+      style={{
+        position: "fixed",
+        top: 0, left: 0, right: 0,
+        zIndex: 100,
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        padding: "1.1rem 4rem",
+        background: "rgba(10,10,15,0.88)",
+        backdropFilter: "blur(20px)",
+        borderBottom: "1px solid var(--border)",
+      }}
+    >
+      {/* Logo */}
+      <a
+        href="#"
+        style={{
+          fontFamily: "var(--font-mono)",
+          fontSize: "0.82rem",
+          color: "var(--accent)",
+          letterSpacing: "0.15em",
+          textDecoration: "none",
+          fontWeight: 700,
+        }}
+      >
+        VBG // IT Portfolio
+      </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
+      {/* Desktop links */}
+      <ul
+        style={{ display: "flex", gap: "2.5rem", listStyle: "none" }}
+        className="nav-desktop"
+      >
+        {navLinks.map((link) => {
+          const isActive = activeSection === link.href.slice(1);
+          return (
+            <li key={link.href}>
               <a
-                key={link.href}
                 href={link.href}
-                className={`nav-link text-sm font-medium transition-colors ${
-                  activeSection === link.href.slice(1)
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
+                style={{
+                  fontFamily: "var(--font-body)",
+                  fontSize: "0.82rem",
+                  fontWeight: 500,
+                  letterSpacing: "0.04em",
+                  color: isActive ? "var(--accent)" : "var(--muted)",
+                  textDecoration: "none",
+                  transition: "color 0.2s",
+                  position: "relative",
+                }}
+                onMouseEnter={(e) =>
+                  ((e.currentTarget as HTMLElement).style.color = "var(--accent)")
+                }
+                onMouseLeave={(e) =>
+                  ((e.currentTarget as HTMLElement).style.color = isActive
+                    ? "var(--accent)"
+                    : "var(--muted)")
+                }
               >
                 {link.label}
+                {/* Active underline */}
+                {isActive && (
+                  <span
+                    style={{
+                      position: "absolute",
+                      bottom: -4,
+                      left: 0,
+                      right: 0,
+                      height: 1,
+                      background: "var(--accent)",
+                      borderRadius: 1,
+                    }}
+                  />
+                )}
               </a>
-            ))}
-          </div>
+            </li>
+          );
+        })}
+      </ul>
 
-          <div className="hidden md:flex items-center gap-4">
-            <a
-              href={personalInfo.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Github className="w-5 h-5" />
-            </a>
-            <a
-              href={personalInfo.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Linkedin className="w-5 h-5" />
-            </a>
-          </div>
+      {/* Mobile toggle */}
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="nav-mobile-btn"
+        style={{
+          display: "none",
+          background: "none",
+          border: "none",
+          color: "var(--accent)",
+          cursor: "pointer",
+          fontSize: "1.3rem",
+          lineHeight: 1,
+        }}
+      >
+        {isOpen ? "✕" : "☰"}
+      </button>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-foreground"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+      {/* Mobile dropdown */}
+      {isOpen && (
+        <div
+          style={{
+            position: "absolute",
+            top: "100%",
+            left: 0, right: 0,
+            background: "rgba(10,10,15,0.97)",
+            backdropFilter: "blur(20px)",
+            borderBottom: "1px solid var(--border)",
+            padding: "1.5rem 4rem",
+            display: "flex",
+            flexDirection: "column",
+            gap: "1rem",
+          }}
+        >
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              style={{
+                fontFamily: "var(--font-body)",
+                fontSize: "0.9rem",
+                fontWeight: 500,
+                color:
+                  activeSection === link.href.slice(1) ? "var(--accent)" : "var(--muted)",
+                textDecoration: "none",
+              }}
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
+      )}
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden pt-4 pb-2 animate-fade-in">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className={`transition-colors py-2 ${
-                    activeSection === link.href.slice(1)
-                      ? "text-primary font-medium"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ))}
-              <div className="flex items-center gap-4 pt-4 border-t border-border">
-                <a
-                  href={personalInfo.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <Github className="w-5 h-5" />
-                </a>
-                <a
-                  href={personalInfo.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
+      <style>{`
+        @media (max-width: 900px) {
+          .nav-desktop { display: none !important; }
+          .nav-mobile-btn { display: block !important; }
+          nav { padding: 1rem 2rem !important; }
+        }
+      `}</style>
     </nav>
   );
 };

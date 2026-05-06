@@ -1,24 +1,24 @@
+import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
-import ExperienceSection from "@/components/ExperienceSection";
 import SkillsSection from "@/components/SkillsSection";
-import ProjectsSection from "@/components/ProjectsSection";
+import ExperienceSection from "@/components/ExperienceSection";
 import CertificatesSection from "@/components/CertificatesSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="dark min-h-screen bg-background text-foreground">
+    <div style={{ minHeight: "100vh", background: "var(--bg)", color: "var(--text)" }}>
+      <CustomCursor />
       <Navbar />
       <main>
         <HeroSection />
         <AboutSection />
-        <ExperienceSection />
         <SkillsSection />
+        <ExperienceSection />
         <CertificatesSection />
-        <ProjectsSection />
         <ContactSection />
       </main>
       <Footer />
